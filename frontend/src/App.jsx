@@ -5,6 +5,7 @@ function App() {
   const [height, setHeight] = useState('')
   const [roomWidth, setRoomWidth] = useState(0)
   const [roomHeight, setRoomHeight] = useState(0)
+  const [error, setError] = useState('')
 
   const MAX_ROOM_SIZE = 500
 
@@ -18,11 +19,24 @@ function App() {
   }
 
   const scale = getScale()
+const createRoom = () => {
+  const newWidth = Number(width)
+  const newHeight = Number(height)
 
-  const createRoom = () => {
-    setRoomWidth(Number(width))
-    setRoomHeight(Number(height))
+  if (!width || !height) {
+    setError('Введите ширину и длину комнаты')
+    return
   }
+
+  if (newWidth < 1 || newWidth > 10 || newHeight < 1 || newHeight > 10) {
+    setError('Размеры комнаты должны быть от 1 до 10 метров')
+    return
+  }
+
+  setError('')
+  setRoomWidth(newWidth)
+  setRoomHeight(newHeight)
+}
 
   return (
     <div>
@@ -50,6 +64,11 @@ function App() {
         <button onClick={createRoom}>
           Создать комнату
         </button>
+        {error && (
+  <p style={{ marginTop: '10px' }}>
+    {error}
+  </p>
+)}
       </div>
 
       <div
