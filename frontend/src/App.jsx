@@ -8,16 +8,16 @@ function App() {
 
   const MAX_ROOM_SIZE = 500
 
-const getScale = () => {
-  if (!roomWidth || !roomHeight) return 1
+  const getScale = () => {
+    if (!roomWidth || !roomHeight) return 1
 
-  return Math.min(
-    MAX_ROOM_SIZE / roomWidth,
-    MAX_ROOM_SIZE / roomHeight
-  )
-}
+    return Math.min(
+      MAX_ROOM_SIZE / roomWidth,
+      MAX_ROOM_SIZE / roomHeight
+    )
+  }
 
-const scale = getScale()
+  const scale = getScale()
 
   const createRoom = () => {
     setRoomWidth(Number(width))
@@ -37,9 +37,7 @@ const scale = getScale()
             onChange={(e) => setWidth(e.target.value)}
           />
         </label>
-      </div>
 
-      <div>
         <label>
           Длина комнаты:
           <input
@@ -48,20 +46,52 @@ const scale = getScale()
             onChange={(e) => setHeight(e.target.value)}
           />
         </label>
+
+        <button onClick={createRoom}>
+          Создать комнату
+        </button>
       </div>
 
-      <button onClick={createRoom}>Создать комнату</button>
+      <div
+        style={{
+          display: 'flex',
+          gap: '30px',
+          marginTop: '30px',
+        }}
+      >
+        <div>
+          <h2>Каталог мебели</h2>
 
-      {roomWidth > 0 && roomHeight > 0 && (
-        <div
-          style={{
-            width: `${roomWidth * scale}px`,
-            height: `${roomHeight * scale}px`,
-            border: '2px solid black',
-            marginTop: '20px',
-          }}
-        />
-      )}
+          <p>Кровать</p>
+          <p>Стол</p>
+          <p>Шкаф</p>
+          <p>Диван</p>
+        </div>
+
+        <div>
+          <h2>Комната</h2>
+
+          {roomWidth > 0 && roomHeight > 0 && (
+            <div
+              style={{
+                width: `${roomWidth * scale}px`,
+                height: `${roomHeight * scale}px`,
+                border: '2px solid black',
+              }}
+            />
+          )}
+
+          <div style={{ marginTop: '20px' }}>
+            <button>
+              Удалить объект
+            </button>
+
+            <button style={{ marginLeft: '10px' }}>
+              Проверить планировку
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
