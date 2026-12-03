@@ -1,0 +1,58 @@
+[
+  {
+    "id": "bed",
+    "name": "Двуспальная кровать",
+    "category": "Спальня",
+    "widthCm": 160,
+    "depthCm": 210,
+    "file": "bed.svg"
+  },
+  {
+    "id": "desk",
+    "name": "Письменный стол",
+    "category": "Рабочая зона",
+    "widthCm": 120,
+    "depthCm": 60,
+    "file": "desk.svg"
+  },
+  {
+    "id": "wardrobe",
+    "name": "Шкаф",
+    "category": "Хранение",
+    "widthCm": 150,
+    "depthCm": 60,
+    "file": "wardrobe.svg"
+  },
+  {
+    "id": "sofa",
+    "name": "Диван",
+    "category": "Мягкая мебель",
+    "widthCm": 200,
+    "depthCm": 90,
+    "file": "sofa.svg"
+  },
+  {
+    "id": "armchair",
+    "name": "Кресло",
+    "category": "Мягкая мебель",
+    "widthCm": 80,
+    "depthCm": 85,
+    "file": "armchair.svg"
+  },
+  {
+    "id": "nightstand",
+    "name": "Прикроватная тумба",
+    "category": "Хранение",
+    "widthCm": 45,
+    "depthCm": 45,
+    "file": "nightstand.svg"
+  },
+  {
+    "id": "coffee_table",
+    "name": "Журнальный столик",
+    "category": "Столы",
+    "widthCm": 90,
+    "depthCm": 50,
+    "file": "coffee_table.svg"
+  }
+]
