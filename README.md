@@ -183,7 +183,11 @@ npm run build
 - проверка пожарных требований.
 
 Эти функции могут быть добавлены на следующих этапах разработки.
+## Демо
 
+Рабочая версия RoomCraft:
+
+https://roomcraft-6ym6.netlify.app
 ## Репозиторий
 
 https://github.com/Luvaatym/RoomCraft
