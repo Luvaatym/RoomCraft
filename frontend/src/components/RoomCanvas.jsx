@@ -11,6 +11,7 @@ export default function RoomCanvas({
   onAdd,
   onRotate,
   onDelete,
+  onCheck,
   message,
 }) {
   const roomRef = useRef(null);
@@ -95,6 +96,13 @@ export default function RoomCanvas({
           >
             ✕ <span>Удалить</span>
           </button>
+          <button
+  type="button"
+  onClick={onCheck}
+  aria-label="Проверить планировку"
+>
+  ✓ <span>Проверить планировку</span>
+</button>
         </div>
       </div>
       {message && (

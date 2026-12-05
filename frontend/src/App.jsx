@@ -38,8 +38,98 @@ function App() {
     setSelectedId(id);
     setMessage("");
   }
+function getItemSize(item) {
+  const type = furniture.find((entry) => entry.id === item.typeId);
 
-  function rotateSelected() {
+  if (!type) return null;
+
+  const rotated = item.rotation % 180 !== 0;
+
+  return {
+    width: rotated ? type.length : type.width,
+    length: rotated ? type.width : type.length,
+    name: type.name,
+  };
+}
+
+function checkLayout() {
+  const collisions = [];
+
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const first = items[i];
+      const second = items[j];
+
+      const firstSize = getItemSize(first);
+      const secondSize = getItemSize(second);
+
+      if (!firstSize || !secondSize) continue;
+
+      const intersects =
+        first.x < second.x + secondSize.width &&
+        first.x + firstSize.width > second.x &&
+        first.y < second.y + secondSize.length &&
+        first.y + firstSize.length > second.y;
+
+      if (intersects) {
+        collisions.push(`${firstSize.name} и ${secondSize.name}`);
+      }
+    }
+  }
+
+  if (collisions.length === 0) {
+    setMessage("Проблем не обнаружено");
+  } else {
+    setMessage(`Обнаружено пересечение: ${collisions.join(", ")}`);
+  }
+}
+  function rotateSelected() {function getItemSize(item) {
+  const type = furniture.find((entry) => entry.id === item.typeId);
+
+  if (!type) {
+    return null;
+  }
+
+  const rotated = item.rotation % 180 !== 0;
+
+  return {
+    width: rotated ? type.length : type.width,
+    length: rotated ? type.width : type.length,
+    name: type.name,
+  };
+}
+
+function checkLayout() {
+  const collisions = [];
+
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const first = items[i];
+      const second = items[j];
+
+      const firstSize = getItemSize(first);
+      const secondSize = getItemSize(second);
+
+      if (!firstSize || !secondSize) continue;
+
+      const intersects =
+        first.x < second.x + secondSize.width &&
+        first.x + firstSize.width > second.x &&
+        first.y < second.y + secondSize.length &&
+        first.y + firstSize.length > second.y;
+
+      if (intersects) {
+        collisions.push(`${firstSize.name} и ${secondSize.name}`);
+      }
+    }
+  }
+
+  if (collisions.length === 0) {
+    setMessage("Проблем не обнаружено");
+  } else {
+    setMessage(`Обнаружено пересечение: ${collisions.join(", ")}`);
+  }
+}
     const item = items.find((entry) => entry.id === selectedId);
     const type = furniture.find((entry) => entry.id === item?.typeId);
     if (!item || !type) return;
@@ -87,6 +177,7 @@ function App() {
               items={items}
               selectedId={selectedId}
               onSelect={setSelectedId}
+              onCheck={checkLayout}
               onMove={(id, x, y) =>
                 setItems((current) =>
                   current.map((item) =>
