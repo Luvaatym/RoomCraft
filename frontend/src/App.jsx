@@ -178,13 +178,14 @@ function checkLayout() {
               selectedId={selectedId}
               onSelect={setSelectedId}
               onCheck={checkLayout}
-              onMove={(id, x, y) =>
-                setItems((current) =>
-                  current.map((item) =>
-                    item.id === id ? { ...item, x, y } : item,
-                  ),
-                )
-              }
+            onMove={(id, x, y) => {
+  setItems((current) =>
+    current.map((item) =>
+      item.id === id ? { ...item, x, y } : item,
+    ),
+  );
+  setMessage("");
+}}
               onAdd={addFurniture}
               onRotate={rotateSelected}
               onDelete={deleteSelected}
