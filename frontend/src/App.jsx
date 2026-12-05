@@ -83,81 +83,44 @@ function checkLayout() {
     setMessage(`Обнаружено пересечение: ${collisions.join(", ")}`);
   }
 }
-  function rotateSelected() {function getItemSize(item) {
-  const type = furniture.find((entry) => entry.id === item.typeId);
 
-  if (!type) {
-    return null;
+function rotateSelected() {
+  const item = items.find((entry) => entry.id === selectedId);
+  const type = furniture.find((entry) => entry.id === item?.typeId);
+
+  if (!item || !type) return;
+
+  const rotation = (item.rotation + 90) % 360;
+  const width = rotation % 180 ? type.length : type.width;
+  const length = rotation % 180 ? type.width : type.length;
+
+  if (width > room.width || length > room.length) {
+    return setMessage("После поворота предмет не помещается в комнате");
   }
 
-  const rotated = item.rotation % 180 !== 0;
+  setItems((current) =>
+    current.map((entry) =>
+      entry.id === selectedId
+        ? {
+            ...entry,
+            rotation,
+            x: Math.min(entry.x, room.width - width),
+            y: Math.min(entry.y, room.length - length),
+          }
+        : entry,
+    ),
+  );
 
-  return {
-    width: rotated ? type.length : type.width,
-    length: rotated ? type.width : type.length,
-    name: type.name,
-  };
+  setMessage("");
 }
 
-function checkLayout() {
-  const collisions = [];
-
-  for (let i = 0; i < items.length; i++) {
-    for (let j = i + 1; j < items.length; j++) {
-      const first = items[i];
-      const second = items[j];
-
-      const firstSize = getItemSize(first);
-      const secondSize = getItemSize(second);
-
-      if (!firstSize || !secondSize) continue;
-
-      const intersects =
-        first.x < second.x + secondSize.width &&
-        first.x + firstSize.width > second.x &&
-        first.y < second.y + secondSize.length &&
-        first.y + firstSize.length > second.y;
-
-      if (intersects) {
-        collisions.push(`${firstSize.name} и ${secondSize.name}`);
-      }
-    }
-  }
-
-  if (collisions.length === 0) {
-    setMessage("Проблем не обнаружено");
-  } else {
-    setMessage(`Обнаружено пересечение: ${collisions.join(", ")}`);
-  }
+function deleteSelected() {
+  setItems((current) =>
+    current.filter((entry) => entry.id !== selectedId),
+  );
+  setSelectedId(null);
+  setMessage("");
 }
-    const item = items.find((entry) => entry.id === selectedId);
-    const type = furniture.find((entry) => entry.id === item?.typeId);
-    if (!item || !type) return;
-    const rotation = (item.rotation + 90) % 360;
-    const width = rotation % 180 ? type.length : type.width;
-    const length = rotation % 180 ? type.width : type.length;
-    if (width > room.width || length > room.length)
-      return setMessage("После поворота предмет не помещается в комнате");
-    setItems((current) =>
-      current.map((entry) =>
-        entry.id === selectedId
-          ? {
-              ...entry,
-              rotation,
-              x: Math.min(entry.x, room.width - width),
-              y: Math.min(entry.y, room.length - length),
-            }
-          : entry,
-      ),
-    );
-    setMessage("");
-  }
-
-  function deleteSelected() {
-    setItems((current) => current.filter((entry) => entry.id !== selectedId));
-    setSelectedId(null);
-  }
-
   function newRoom() {
     setRoom(null);
     setItems([]);
