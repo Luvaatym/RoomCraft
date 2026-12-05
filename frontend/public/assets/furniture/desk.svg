@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60">
+  <title>Письменный стол</title>
+  <rect x="1.5" y="1.5" width="117" height="57" rx="3" fill="#E8C6A0" stroke="#514D48" stroke-width="3"/><rect x="6" y="6" width="108" height="48" rx="2" fill="#F4E9DC" stroke="#514D48" stroke-width="1.5"/><rect x="87" y="8" width="25" height="44" rx="2" fill="#E5CFB7" stroke="#514D48" stroke-width="1.5"/><path d="M95 29L104 29" fill="none" stroke="#514D48" stroke-width="2" stroke-linecap="round"/>
+</svg>
